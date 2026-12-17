@@ -1,0 +1,148 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KrowKit • KrowLabs</title><link rel="icon" href="crow.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e0e14;color:#faf9ff;font:16px Arial,sans-serif;color-scheme:dark}main,header>div{max-width:1170px;padding:0 28px;margin:auto}header{border-bottom:1px solid #292934;background:#13131b}header>div,.row,nav,button,.brand,.line{display:flex;align-items:center;gap:10px}header>div{height:76px;justify-content:space-between}.brand{font-size:25px;font-weight:800;letter-spacing:-1px;gap:0}.brand img{width:42px;border-radius:12px;margin-right:11px}.brand span,b{color:#ad8aff}small{font-size:13px;color:#aaa8bc;letter-spacing:0;font-weight:400}button,input,select{font:inherit;border:1px solid #383843;color:inherit;border-radius:9px;background:#111118;padding:11px 13px;min-width:0}button{justify-content:center;cursor:pointer;font-size:14px;font-weight:600;background:#22222e}button:hover{border-color:#a78af3;filter:brightness(1.15)}svg{width:19px;height:19px;flex:none}nav{margin:26px 0 32px;border-bottom:1px solid #2e2d39;gap:25px}nav button{background:none;border:none;color:#aaa9bb;border-radius:0;border-bottom:3px solid transparent;padding:13px 5px 17px;font-size:16px}nav .active{color:#b290ff;border-color:#9b70ff}h1{font-size:34px;letter-spacing:-1.3px;margin:0}p{color:#b2b1c3;line-height:1.5;margin:8px 0 24px}.grid{display:grid;grid-template-columns:36% minmax(0,1fr);gap:22px;align-items:start}section,dialog{background:#191922;border:1px solid #31313e;border-radius:16px;overflow:hidden;color:inherit}section+section{margin-top:18px}h2{font-size:17px;display:flex;align-items:center;gap:10px;margin:0}h2 svg{color:#b494ff}.line{justify-content:space-between;padding:16px 21px;min-height:62px;border-bottom:1px solid #30303b}.pad{padding:21px}label{display:block;color:#d5d4e1;font-size:14px;margin-bottom:19px}input,select{display:block;width:100%;margin-top:9px;font-size:16px;color:white;min-height:44px}input[type=color]{padding:3px;width:52px;cursor:pointer;flex:none}input[type=range]{accent-color:#a17aff;padding:0;min-height:18px;margin:13px 0 0}output{float:right;color:#c2aaff;font-family:monospace}.colors{display:flex;gap:10px;margin:-5px 0 23px}.colors button{height:32px;flex:1;padding:0;border:0;border-radius:7px}.chosen{outline:2px solid white;outline-offset:3px}.plain{background:none;border:0;color:#c5bed9;padding:4px}.primary{background:#7950e8;border-color:#9469ff;color:white}.stage{height:292px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden}canvas{width:100%;height:100%;position:absolute;image-rendering:pixelated;z-index:-1}#demo{font:bold 22px Arial;letter-spacing:1px;border:none;overflow:hidden;max-width:94%;white-space:nowrap}#demo:active{transform:translateY(4px)}pre{margin:0;padding:17px 21px;overflow:auto;max-height:215px;font:14px/1.7 monospace;color:#dfd7fb;background:#13131b}pre span{color:#8c8a9f}pre em{font-style:normal;color:#97e9c3}footer{color:#9895ad;font-size:14px;padding:30px 0;text-align:center}dialog{width:min(440px,94%);padding:25px;overflow:auto}dialog::backdrop{background:#050510c9}textarea{width:100%;height:200px}.metric{font-size:32px;display:block;margin:10px 0;overflow-wrap:anywhere}.error{color:#ffb78f;font-size:14px}.pad label:last-child{margin-bottom:0}.muted{color:#aaa8bc;font-size:14px}.row>*{min-width:0}.row label{flex:1}.row:has(label){align-items:start}.compact{padding:8px 11px}#swatch{height:155px;display:grid;place-items:center;font: bold 26px monospace}button:disabled{opacity:.5;cursor:default}
+@media(max-width:840px){main,header>div{padding:0 15px}header>div{height:64px}.brand{font-size:22px}.brand img{width:36px}nav{margin:10px 0 21px;justify-content:space-between;gap:0}nav button{font-size:14px;gap:6px;padding:14px 3px}h1{font-size:28px}p{margin-bottom:17px}.grid,.results{display:contents}#work{display:flex;flex-direction:column;gap:15px;align-items:stretch}#preview{order:-1}.stage{height:192px}.line{min-height:49px;padding:11px 15px}.pad{padding:16px}section+section{margin:0}h2{font-size:16px}.colors button{height:35px}pre{font-size:13px}.line small{font-size:12px}}
+</style>
+<body><div id="intro" role="img" aria-label="KrowKit" style="position:fixed;inset:0;z-index:500;background:#100925;display:grid;place-items:center"><img alt="" src="capa.webp" style="width:min(100%,900px);max-height:100%;object-fit:contain"></div>
+<script>
+const intro=document.getElementById('intro')
+intro.onclick=()=>intro.remove()
+setTimeout(()=>intro.remove(),1250)
+</script>
+<header><div><div class="brand"><img src="crow.png" alt="">Krow<span>Kit</span></div><button id="help">Como usar</button></div></header>
+<main><nav></nav><h1></h1><p id="sub"></p><div id="work"></div><footer>KrowKit &nbsp;·&nbsp; Feito pela KrowLabs</footer></main>
+<dialog><h2>Como usar</h2><p></p><button class="primary" onclick="this.parentNode.close()">Entendi</button></dialog>
+<script>
+const $=s=>document.querySelector(s), paths=[
+'M3 3l7 18 3-8 8-3z M14 5l2-3 M19 6l3-1 M16 16l5 5',
+'M12 3a9 9 0 1 0 0 18c5 0-1-6 4-6h2c6 0 3-12-6-12z M7 11h.3 M10 7h.3 M15 8h.3',
+'M3 20h18 M5 16v-4 M12 16V8 M19 16V4',
+'M3 7h5m4 0h9M3 17h10m4 0h4 M8 5h4v4H8z M13 15h4v4h-4z',
+'M3 12Q12 -3 21 12Q12 27 3 12 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+'M9 9h12v12H9z M5 15H3V3h12v2',
+'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4 3l-1 1v1 M12 17h.01']
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
+let tab=0,code='',cache=[{},{},{}]
+const names=['Botões','Cores','Economia'],titles=['Criador de botões','Conversor de cores','Calculadora de economia'],subs=['Personalize seu botão e copie o código Luau para o Roblox Studio.','Converta uma cor entre HEX, RGB e Color3 para usar no seu jogo.','Descubra quanto tempo o jogador precisa para comprar um item.'],help=['No Roblox Studio, abra StarterPlayer → StarterPlayerScripts. Adicione um LocalScript, cole o código e clique em Play. O botão aparece no centro da tela. Ele é visual. No final do código, você pode trocar o print pela ação do seu jogo.','Escolha uma cor ou digite o HEX ou os três canais RGB. Cole a linha gerada em um script e use a variável cor em propriedades como BackgroundColor3.','Use a mesma moeda em todos os campos. O cálculo considera ganhos fixos e uma recompensa após cada intervalo completo. O gráfico mostra o saldo até a compra, sem descontar o preço.']
+$('#help').innerHTML=icon(8)+'Como usar'
+$('#help').onclick=()=>{$('dialog p').textContent=help[tab];$('dialog').showModal()}
+$('nav').innerHTML=names.map((n,i)=>'<button onclick="openTool('+i+')">'+icon(i)+n+'</button>').join('')
+const head=(i,t,x='')=>'<div class="line"><h2>'+icon(i)+t+'</h2>'+x+'</div>'
+const num=(id,label,v,min=0,max=100000000)=>'<label>'+label+'<input type="number" step="any" id="'+id+'" min="'+min+'" max="'+max+'" value="'+v+'"></label>'
+const range=(id,t,v,a,b)=>'<label>'+t+'<output id="o'+id+'"></output><input type="range" id="'+id+'" min="'+a+'" max="'+b+'" value="'+v+'"></label>'
+const palette=['8654FF','ED5D9D','FF744D','FFC64B','33CC94','39BFF6','5075F6']
+const picker='<label>Cor'+ ' <div class="row"><input aria-label="Selecionar cor" type="color" id="color"><input id="hex" aria-label="HEX" maxlength="7" value="#8654FF" spellcheck="false"></div></label><div class="colors">'+palette.map(c=>'<button aria-label="#'+c+'" style="background:#'+c+'" onclick="pick(\'#'+c+'\')"></button>').join('')+'</div>'
+function openTool(i,reset=false){
+if(i>2)return extra(i,reset)
+tab=i;if(reset)cache[i]={}
+document.querySelectorAll('nav button').forEach((b,j)=>{b.className=i===j?'active':'';b.setAttribute('aria-pressed',i===j)})
+$('h1').textContent=titles[i];$('#sub').textContent=subs[i]
+let form=[ '<label>Texto do botão<input id="title" value="JOGAR" maxlength="24"></label>'+picker+range('width','Largura',204,100,300)+range('height','Altura',62,36,96)+range('radius','Cantos arredondados',12,0,48)+'<label>Estilo<select id="style"><option>Com relevo</option><option>Plano</option></select></label>',
+picker+'<div class="row">'+['R','G','B'].map((s,j)=>num(s,s,[134,84,255][j],0,255)).join('')+'</div>',
+num('price','Preço do item',1000)+num('balance','Saldo inicial',0)+num('gain','Ganho por ação',25,0.01)+num('time','Segundos por ação',5,0.01)][i]
+$('#work').innerHTML='<div class="grid"><section>'+head(3,'Configuração','<button class="plain" onclick="openTool(tab,true)">'+icon(7)+' Redefinir</button>')+'<div class="pad">'+form+'<div role="alert" class="error"></div></div></section><div class="results"><section id="preview">'+head(4,i===2?'Projeção':'Prévia','<small>' + ['Tempo real','Color3','Ganhos fixos'][i]+'</small>')+['<div class="stage"><canvas></canvas><button id="demo"></button></div>','<div id="swatch"></div><div class="pad" id="rgb"></div>','<div class="pad" id="metrics"></div>'][i]+'</section><section>'+head(5,i===2?'Resumo':'Código Luau','<button id="copy" class="primary compact">'+icon(6)+'Copiar</button>')+'<pre></pre></section></div></div>'
+document.querySelectorAll('.pad input,.pad select').forEach(e=>{e.value=cache[i][e.id]??e.value;e.oninput=()=>update(e.id)})
+$('#copy').onclick=copyCode
+if(!i)landscape()
+update()
+}
+function landscape(){
+let c=$('canvas'),x=c.getContext('2d'),seed=8,r=()=> (seed=seed*16807%2147483647)/2147483647
+c.width=360;c.height=148
+function rect(a,b,w,h,col){x.fillStyle=col;x.fillRect(Math.floor(a),Math.floor(b),w,h)}
+let g=x.createLinearGradient(0,0,0,130);['#191640','#493387','#a05fde','#ff98ac'].forEach((s,i)=>g.addColorStop(i/3,s));rect(0,0,360,148,g)
+for(let i=0;i<140;i++){let a=r()*360,b=r()*75;rect(a,b,1,1,'#efe7ff99');if(i%16===0){rect(a-1,b,3,1,'white');rect(a,b-1,1,3,'white')}}
+for(let j=-14;j<=14;j++){let w=Math.round(Math.sqrt(204-j*j)*360*c.clientHeight/(148*c.clientWidth));rect(279-w,33+j,2*w,1,'#ffe4c2')}
+for(let i=0;i<34;i++)rect(r()*360,47+r()*40,4+Math.floor(r()*31),1+Math.floor(r()*2),'#ebacff38')
+;['#7146ac','#503389','#342364','#201949','#110f2b'].forEach((col,k)=>{
+let y=0
+for(let a=0;a<360;a++){y+=r()*2-1;y*=.96;let b=71+k*15+Math.sin(a/24+k*2)*11+Math.sin(a/10+k)*5+y-Math.abs(a-180)*.105
+rect(a,b,1,160,col)
+if(k>=2&&r()<.11){let h=Math.floor((k-1)*(4+r()*8)*(0.4+Math.abs(a-180)/150));for(let j=0;j<h;j++){let w=Math.floor((j%7+j*.5)*.31);rect(a-w,b-h+j,2*w+1,1,col)}}}
+})
+}
+function pick(c){$('#hex').value=c;update()}
+const val=id=>$('#'+id).value
+function update(id){
+let err=$('.error'),copy=$('#copy')
+err.textContent='';copy.disabled=false;copy.innerHTML=icon(6)+'Copiar'
+function fail(s){err.textContent=s;copy.disabled=true;$('pre').textContent=s;if(tab===2)$('#metrics').textContent=s}
+if(tab===2){
+let ns=['price','balance','gain','time'].map(k=>+val(k))
+if([...document.querySelectorAll('input')].some(e=>!e.value||!e.validity.valid)||ns.some(n=>Math.abs(n*100-Math.round(n*100))>0.00001))return fail('Use até duas casas decimais e valores de 0 a 100 milhões. Ganho e tempo devem ser positivos.')
+let [p,b,g,t]=ns.map(n=>Math.round(n*100)),n=Math.max(0,Math.ceil((p-b)/g)),secs=BigInt(n)*BigInt(t),fmt=x=>x.toLocaleString('pt-BR'),duration=[secs/360000n+' h',secs/6000n%60n+' min',fmt(Number(secs%6000n)/100)+' s'].filter((s,i)=>i===2||!s.startsWith('0 ')).join(' ')
+$('#metrics').innerHTML='<small>Tempo até a compra</small><b class="metric">'+duration+'</b>'+fmt(n)+' ações · Saldo final de '+fmt((b+n*g)/100)+'<div style="display:flex;align-items:end;height:96px;gap:4px;margin-top:12px">'+Array.from({length:20},(_,i)=>'<div style="flex:1;background:#9368fb;border-radius:3px;height:'+Math.max(2,100*(b+Math.floor(n*(i+1)/20)*g)/Math.max(1,b+n*g))+'%"></div>').join('')+'</div>'
+code='Preço: '+fmt(p/100)+'\nSaldo inicial: '+fmt(b/100)+'\nGanho: '+fmt(g/100)+' a cada '+fmt(t/100)+' s\nAções: '+fmt(n)+'\nTempo: '+duration+'\nSaldo após a compra: '+fmt((b+n*g-p)/100)
+}else{
+if(id==='color')$('#hex').value=val('color').toUpperCase()
+if(['R','G','B'].includes(id)){
+let channels=['R','G','B'].map(k=>val(k))
+if(channels.some(x=>x===''||+x<0||+x>255||!Number.isInteger(+x)))return fail('Digite números inteiros de 0 a 255.')
+$('#hex').value='#'+channels.map(x=>(+x).toString(16).padStart(2,'0')).join('').toUpperCase()
+}
+let hex=val('hex').replace(/^#/,'').toUpperCase()
+if(!/^[A-F0-9]{6}$/.test(hex))return fail('Use 6 caracteres HEX, como #8654FF.')
+let rgb=hex.match(/../g).map(h=>parseInt(h,16)),color='#'+hex,ink=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>158?'#111118':'#FFFFFF'
+$('#color').value=color
+document.querySelectorAll('.colors button').forEach(b=>b.className=b.ariaLabel===color?'chosen':'')
+if(tab===1){
+if(!['R','G','B'].includes(id))['R','G','B'].forEach((s,i)=>$('#'+s).value=rgb[i])
+$('#swatch').style.cssText='background:'+color+';color:'+ink;$('#swatch').textContent=color;$('#rgb').textContent='RGB ('+rgb.join(', ')+')'
+code='local cor = Color3.fromRGB('+rgb.join(', ')+')'
+}else{
+let [w,h,r]=['width','height','radius'].map(k=>{let v=+val(k);$('#o'+k).textContent=v+' px';return v}),shadow=val('style')==='Com relevo',label=val('title'),demo=$('#demo')
+let size=Math.min(22,Math.floor((w-16)/Math.max(1,label.length)*1.4))
+demo.style.cssText='width:'+w+'px;height:'+h+'px;border-radius:'+r+'px;background:'+color+';color:'+ink+';font-size:'+size+'px;box-shadow:'+(shadow?'0 6px rgb('+rgb.map(x=>Math.round(x*.58))+'),inset 0 3px #ffffff45':'none')
+demo.textContent=label
+if(!label.trim()||demo.scrollWidth>demo.clientWidth||size<11)return fail('Use um texto curto que caiba no botão.')
+code=`-- LocalScript em StarterPlayerScripts
+local player = game:GetService("Players").LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "KrowKit"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local btn = Instance.new("TextButton")
+btn.AnchorPoint = Vector2.new(0.5, 0.5)
+btn.Position = UDim2.fromScale(0.5, 0.5)
+btn.Size = UDim2.fromOffset(${w}, ${h})
+btn.BackgroundColor3 = Color3.fromRGB(${rgb.join(', ')})
+btn.BorderSizePixel = 0
+btn.Text = ${JSON.stringify(label)}
+btn.TextColor3 = Color3.fromHex("${ink.slice(1)}")
+btn.Font = Enum.Font.GothamBold
+btn.TextSize = ${size}
+btn.ZIndex = 2
+btn.Parent = gui
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, ${r})
+corner.Parent = btn
+${shadow?`
+local shadow = Instance.new("Frame")
+shadow.Size = btn.Size
+shadow.AnchorPoint = btn.AnchorPoint
+shadow.Position = UDim2.new(0.5, 0, 0.5, 6)
+shadow.BackgroundColor3 = Color3.fromRGB(${rgb.map(x=>Math.round(x*.58)).join(', ')})
+shadow.BorderSizePixel = 0
+shadow.ZIndex = 1
+corner:Clone().Parent = shadow
+shadow.Parent = gui
+`:''}
+btn.Activated:Connect(function()
+    -- Troque pela ação do seu jogo
+    print("Botão ativado")
+end)`
+}}
+document.querySelectorAll('input,select').forEach(e=>cache[tab][e.id]=e.value)
+$('pre').innerHTML=code.replaceAll('&','&amp;').replaceAll('<','&lt;').replace(/^(--.*)|("[^"\n]*")|\b(local|function|end)\b/gm,(m,a,b)=>a?'<span>'+m+'</span>':b?'<em>'+m+'</em>':'<b>'+m+'</b>')
+}
+async function copyCode(){
+let b=$('#copy'),s=code
+try{await navigator.clipboard.writeText(s)}catch{
+let a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove()
+if(!ok){$('dialog p').innerHTML='Selecione e copie o texto abaixo.<textarea readonly></textarea>';$('textarea').value=s;$('dialog').showModal();$('textarea').select();return}}
+b.textContent='Copiado!';setTimeout(()=>b.innerHTML=icon(6)+'Copiar',1600)
+}
+</script><script src="tools.js"></script></html>
